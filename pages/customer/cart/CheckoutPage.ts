@@ -81,7 +81,7 @@ export class CheckoutPage extends BasePage {
         return await this.checkoutHeader.isVisible();
     }
 
-    async verifyCheckoutPageLoaded():Promise<void> {
+    async verifyCheckoutPageLoaded(): Promise<void> {
         await this.verifyURLContains('route=checkout/checkout');
         await this.verifyElementVisible(this.checkoutHeader);
     }
@@ -97,7 +97,7 @@ export class CheckoutPage extends BasePage {
         } else {
             await this.useExistingBillingAddressRadio.check();
             // Optionally, select an existing address from the dropdown if there are multiple addresses
-            await this.billingDetailsAddressDropdown.selectOption({ index:0 }); // Example of selecting an existing address
+            await this.billingDetailsAddressDropdown.selectOption({ index: 0 }); // Example of selecting an existing address
         }
         await this.continueCheckoutStep(this.billingDetailsContinueButton, this.deliveryDetailsPanel); //introducing this step because of an AJAX error in loading the next panel
     }
@@ -145,20 +145,20 @@ export class CheckoutPage extends BasePage {
 
     // because of an AJAX error, occasionally continue button needed to be clicked twice to expand the next panel
     private async continueCheckoutStep(button: Locator, nextPanel: Locator): Promise<void> {
-        
+
         await button.click();
 
-       try{
-        // Give the first AJAX request time to open the next panel
-        await nextPanel.waitFor({ state: 'visible', timeout: 3000 });
-       } catch{
-        // First attempt did not open the next panel.
-        // OpenCart may require the button to be clicked again after the AJAX/loading state has completed.
-        console.log("⚠️ Checkout panel did not open after first click. Retrying..." );
-        await button.waitFor({ state: 'visible', timeout: 3000 });
-        await button.click();
-        await nextPanel.waitFor({ state: 'visible', timeout: 3000 });
-       }
+        try {
+            // Give the first AJAX request time to open the next panel
+            await nextPanel.waitFor({ state: 'visible', timeout: 3000 });
+        } catch {
+            // First attempt did not open the next panel.
+            // OpenCart may require the button to be clicked again after the AJAX/loading state has completed.
+            console.log("⚠️ Checkout panel did not open after first click. Retrying...");
+            await button.waitFor({ state: 'visible', timeout: 3000 });
+            await button.click();
+            await nextPanel.waitFor({ state: 'visible', timeout: 3000 });
+        }
 
         await expect(nextPanel).toBeVisible();
 

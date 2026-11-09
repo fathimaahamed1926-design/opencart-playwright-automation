@@ -19,19 +19,19 @@ export class AddressBookPage extends CustomerAccountBasePage {
     this.addNewAddressButton = page.getByRole('link', { name: 'New Address' });
   }
 
-  private getAddressRow(address:string):Locator {
-    return this.page.locator("table tbody tr").filter({hasText:address});
+  private getAddressRow(address: string): Locator {
+    return this.page.locator("table tbody tr").filter({ hasText: address });
   }
 
-  private getAddressCell(address:string): Locator {
-    return this.page.locator("table tbody td.text-left").filter({hasText:address})
+  private getAddressCell(address: string): Locator {
+    return this.page.locator("table tbody td.text-left").filter({ hasText: address })
   }
 
   async verifyAddressBookPageLoaded(): Promise<void> {
     await expect(this.addressBookHeading).toBeVisible();
   }
 
-  async editExistingAddress(addressData: BillingInfo, defaultAddress: boolean, oldAddress:string): Promise<void> {
+  async editExistingAddress(addressData: BillingInfo, defaultAddress: boolean, oldAddress: string): Promise<void> {
     await this.getAddressRow(oldAddress).getByRole('link', { name: 'Edit', exact: true }).click();
     await this.addressForm.fillAddressForm(addressData);
     await this.addressForm.setDefaultAddress(defaultAddress); // You can set this based on your requirements
@@ -45,17 +45,17 @@ export class AddressBookPage extends CustomerAccountBasePage {
     await this.addressForm.clickContinueButton();
   }
 
-  async deleteAddress(address:string): Promise<void> {
+  async deleteAddress(address: string): Promise<void> {
     this.page.once('dialog', async dialog => {
       await dialog.accept();
     });
     await this.getAddressRow(address).getByRole('link', { name: 'Delete' }).click();
   }
 
-  async verifyAddressExists(addressData:BillingInfo): Promise<void> {
+  async verifyAddressExists(addressData: BillingInfo): Promise<void> {
     const addressCell = this.getAddressCell(addressData.address1);
-    const actualAddress = (await addressCell.innerText()).split("\n").map(line=>line.trim()).filter(Boolean);  //separating strings to next line, trimming white spaces, filtering falsy/null values
-    
+    const actualAddress = (await addressCell.innerText()).split("\n").map(line => line.trim()).filter(Boolean);  //separating strings to next line, trimming white spaces, filtering falsy/null values
+
     const expectedAddress = [
       `${addressData.firstName} ${addressData.lastName}`,
       addressData.companyName,
@@ -69,7 +69,7 @@ export class AddressBookPage extends CustomerAccountBasePage {
     expect(actualAddress).toEqual(expectedAddress);
   }
 
-  async verifyAddressDoesnotExist(address:string) {
+  async verifyAddressDoesnotExist(address: string) {
     await expect(this.getAddressRow(address)).toHaveCount(0);
   }
 

@@ -9,14 +9,14 @@ export class RandomDataGenerator {
   }
 
   static generateRandomPassword(length: number = 12): string {
-    return faker.internet.password({length});
+    return faker.internet.password({ length });
   }
 
-  static generateRandomFirstName():string {
+  static generateRandomFirstName(): string {
     return faker.person.firstName();
   }
 
-  static generateRandomAlphaNumericPassword(length:number): string {
+  static generateRandomAlphaNumericPassword(length: number): string {
     return faker.string.alphanumeric(length);
   }
 
@@ -60,17 +60,17 @@ export class RandomDataGenerator {
     return `Automation Model-${faker.string.alphanumeric(6)}`;
   }
 
-  static generateRandomAddressDetails():BillingInfo {
+  static generateRandomAddressDetails(): BillingInfo {
     return {
-        firstName: this.generateRandomFirstName(),
-        lastName: this.generateRandomLastName(),
-        address1: this.generateRandomAddress(),
-        address2: this.generateRandomAddress(),
-        companyName: this.generateRandomCompanyName(),
-        city: this.generateRandomCity(),
-        postcode: this.generateRandomPostalCode(),
-        state: this.generateRandomState(),
-        country: "Australia"
+      firstName: this.generateRandomFirstName(),
+      lastName: this.generateRandomLastName(),
+      address1: this.generateRandomAddress(),
+      address2: this.generateRandomAddress(),
+      companyName: this.generateRandomCompanyName(),
+      city: this.generateRandomCity(),
+      postcode: this.generateRandomPostalCode(),
+      state: this.generateRandomState(),
+      country: "Australia"
     };
   }
 }

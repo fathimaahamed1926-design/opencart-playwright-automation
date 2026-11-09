@@ -8,14 +8,14 @@ export class RegisterPage extends BasePage {
 
   readonly registerForm: RegisterAccountComponent;
   readonly customerAccount: CustomerAccountBasePage;
-  private readonly firstNameInput:Locator;
-  private readonly lastNameInput:Locator;
-  private readonly emailInput:Locator;
-  private readonly telephoneInput:Locator;
-  private readonly passwordInput:Locator;
-  private readonly passwordConfirmInput:Locator;
-  private readonly yesNewsletterRadio:Locator;
-  private readonly noNewsletterRadio:Locator;
+  private readonly firstNameInput: Locator;
+  private readonly lastNameInput: Locator;
+  private readonly emailInput: Locator;
+  private readonly telephoneInput: Locator;
+  private readonly passwordInput: Locator;
+  private readonly passwordConfirmInput: Locator;
+  private readonly yesNewsletterRadio: Locator;
+  private readonly noNewsletterRadio: Locator;
 
 
   constructor(page: Page) {
@@ -26,8 +26,8 @@ export class RegisterPage extends BasePage {
     this.lastNameInput = page.getByRole('textbox', { name: /Last Name/ });
     this.emailInput = page.getByPlaceholder('E-Mail');
     this.telephoneInput = page.getByPlaceholder('Telephone');
-    this.passwordInput = page.getByPlaceholder('Password', {exact:true});
-    this.passwordConfirmInput = page.getByPlaceholder('Password Confirm', {exact:true});
+    this.passwordInput = page.getByPlaceholder('Password', { exact: true });
+    this.passwordConfirmInput = page.getByPlaceholder('Password Confirm', { exact: true });
     this.yesNewsletterRadio = page.locator("input[value='1']");
     this.noNewsletterRadio = page.locator("input[value='0']");
   }
@@ -42,13 +42,13 @@ export class RegisterPage extends BasePage {
   }
 
   async setFirstName(firstName?: string) {
-    if(firstName)
-    await this.firstNameInput.fill(firstName);
+    if (firstName)
+      await this.firstNameInput.fill(firstName);
   }
 
   async setLastName(lastName?: string) {
-    if(lastName)
-    await this.lastNameInput.fill(lastName);
+    if (lastName)
+      await this.lastNameInput.fill(lastName);
   }
 
   async setEmail(email: string) {

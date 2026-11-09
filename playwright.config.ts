@@ -1,5 +1,4 @@
 import { defineConfig, devices } from '@playwright/test';
-import process, { env } from 'process';
 import dotenv from 'dotenv';
 import path from 'path';
 import { Env } from './utils/environment';
@@ -8,8 +7,8 @@ import { Env } from './utils/environment';
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
  */
-const ENV=process.env.ENV ?? 'local';  // input ENV variable to specify which .env file to use, default is .env.local
-dotenv.config({ path : path.resolve(__dirname,'env', `.env.${ENV}`) }); // Load environment variables from the specified .env file based on the ENV variable, path.resolve(__dirname) implies absolute path to the current directory, ensuring the correct .env file is loaded regardless of where the script is executed from
+const ENV = process.env.ENV ?? 'local';  // input ENV variable to specify which .env file to use, default is .env.local
+dotenv.config({ path: path.resolve(__dirname, 'env', `.env.${ENV}`) }); // Load environment variables from the specified .env file based on the ENV variable, path.resolve(__dirname) implies absolute path to the current directory, ensuring the correct .env file is loaded regardless of where the script is executed from
 Env.validate(); // Validate that all required environment variables are set, if any required variable is missing, an error will be thrown with a clear message indicating which variable is missing, preventing the tests from running with incomplete configuration
 
 
@@ -44,9 +43,9 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
-  // =========================================================
-  // Authentication Setup Projects
-  // =========================================================
+    // =========================================================
+    // Authentication Setup Projects
+    // =========================================================
     //Customer Authentication Setup
     {
       name: 'customer-setup',
@@ -57,16 +56,16 @@ export default defineConfig({
       name: 'admin-setup',
       testMatch: /.*admin\.setup\.ts/,  
     },*/
-  // =========================================================
-  // Test Projects
-  // =========================================================
+    // =========================================================
+    // Test Projects
+    // =========================================================
     //Customer Portal
     {
       name: 'customer',
       testDir: './tests/customer',
       use: {
         ...devices['Desktop Chrome'],
-        baseURL: process.env.BASE_URL, // Set the base URL for customer tests, allowing you to use relative URLs in your test cases, and making it easy to switch between different environments by changing the value in the .env file
+        baseURL: process.env.CUSTOMER_URL, // Set the base URL for customer tests, allowing you to use relative URLs in your test cases, and making it easy to switch between different environments by changing the value in the .env file
         storageState: 'playwright/.auth/customer.json', // Use the stored authentication state for customer tests, allowing you to run tests as an authenticated user without needing to log in each time
       },
       dependencies: ['customer-setup'], // Ensure that the customer setup tests run before the customer tests, allowing you to set up necessary authentication state or test data before running the main tests
@@ -78,17 +77,24 @@ export default defineConfig({
       use: {
         ...devices['Desktop Chrome'],
         baseURL: process.env.ADMIN_URL,
-        //storageState: 'playwright/.auth/admin.json',
       },
-      //dependencies: ['admin-setup'],
     },
     //Guest Portal (public website)
     {
       name: 'guest',
-      testDir: './tests/guest' ,
+      testDir: './tests/guest',
       use: {
         ...devices['Desktop Chrome'],
-        baseURL: process.env.BASE_URL,
+        baseURL: process.env.CUSTOMER_URL,
+      },
+    },
+    //API Testing
+    {
+      name: 'api',
+      testDir: './tests/api',
+      use: {
+        //...devices['Desktop Chrome'],    (currently not needed, will be used in future if needed)
+        baseURL: process.env.CUSTOMER_URL,
       },
     },
     /*{

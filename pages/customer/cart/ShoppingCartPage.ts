@@ -9,7 +9,7 @@ export class ShoppingCartPage extends BasePage {
 
   constructor(page: Page) {
     super(page);
-    this.header= new HeaderComponent(page);
+    this.header = new HeaderComponent(page);
   }
 
   //Locator Functions

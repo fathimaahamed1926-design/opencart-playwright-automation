@@ -1,7 +1,7 @@
-import {Page, Locator} from "@playwright/test"
+import { Page, Locator } from "@playwright/test"
 import { AdminBasePage } from "../AdminBasePage";
 
-export class CategoriesPage extends AdminBasePage{
+export class CategoriesPage extends AdminBasePage {
   private readonly categoryTable: Locator;
   private readonly addNewCategoryButton: Locator;
   private readonly rebuildButton: Locator;
@@ -15,19 +15,19 @@ export class CategoriesPage extends AdminBasePage{
     this.rebuildButton = page.locator("a[data-original-title='Rebuild']");
     this.addNewCategoryButton = page.locator("a[data-original-title='Add New']");
 
-    this.pageForwardButton= page.getByRole('link', { name: '>', exact: true });
+    this.pageForwardButton = page.getByRole('link', { name: '>', exact: true });
     //this.pageBackwardButton = page.getByRole('link', { name: '<', exact: true });
   }
 
   private getPageLink(pageNo: number): Locator {
-    return this.page.locator("ul.pagination a").filter({hasText:pageNo.toString()});
+    return this.page.locator("ul.pagination a").filter({ hasText: pageNo.toString() });
   }
 
   private async goToFirstPage() {
-      await this.getPageLink(1).click();
-    }
+    await this.getPageLink(1).click();
+  }
 
-  private async isCategoryOnCurrentPage(categoryName: string): Promise<boolean>  {
+  private async isCategoryOnCurrentPage(categoryName: string): Promise<boolean> {
     return await this.getCategoryCell(categoryName).isVisible();
   }
 
@@ -35,7 +35,7 @@ export class CategoriesPage extends AdminBasePage{
     return this.page.getByRole('cell', { name: categoryName, exact: true });
   }
 
-  private getCategoryRow(categoryName: string) : Locator {
+  private getCategoryRow(categoryName: string): Locator {
     return this.getCategoryCell(categoryName).locator("xpath=ancestor::tr");
   }
 
@@ -44,7 +44,7 @@ export class CategoriesPage extends AdminBasePage{
   }
 
   private getCategoryEditButton(categoryName: string): Locator {
-    return this.getCategoryRow(categoryName).locator("a[data-original-title='Edit']"); 
+    return this.getCategoryRow(categoryName).locator("a[data-original-title='Edit']");
   }
 
   async verifyCategoryPageLoaded() {
@@ -52,21 +52,21 @@ export class CategoriesPage extends AdminBasePage{
     await this.verifyPageTitle("Categories");
   }
 
-  async findCategory(categoryName: string): Promise<void>{
-      await this.goToFirstPage();
-     while(true){
-      if(await this.isCategoryOnCurrentPage(categoryName)) {
+  async findCategory(categoryName: string): Promise<void> {
+    await this.goToFirstPage();
+    while (true) {
+      if (await this.isCategoryOnCurrentPage(categoryName)) {
         return;
       };
-      if(!(await this.pageForwardButton.isVisible())) {
-         throw new Error (
+      if (!(await this.pageForwardButton.isVisible())) {
+        throw new Error(
           `category ${categoryName} not found`
-         );
+        );
       }
       await this.pageForwardButton.click();
       await this.verifyElementVisible(this.categoryTable);
-     }
     }
+  }
 
   async editCategory(categoryName: string) {
     await this.findCategory(categoryName);

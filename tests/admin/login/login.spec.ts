@@ -51,7 +51,7 @@ test.describe("Record Admin Login attempts with Invalid credentails", () => {
   });
 
   test("Admin login is blocked after 5 invalid login attempts", async ({ loginPage }) => {
-    for(let i=0; i <5; i++) {
+    for (let i = 0; i < 5; i++) {
       await loginPage.login(loginData.invalidCredentials);
     }
     await LoginAttemptHelper.verifyAttempts("wronguser", 5);

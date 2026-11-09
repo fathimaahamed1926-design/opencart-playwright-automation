@@ -110,14 +110,14 @@ export class BasePage {
         break;
       }
       const displayedDate = new Date(displayedMonthYear)
-      if(displayedDate>date){
+      if (displayedDate > date) {
         previousButton.click();
-      }else {
+      } else {
         nextButton.click();
       }
     }
 
-    const expectedDateLocator= this.page.locator(".datepicker tbody.td.day").filter({hasText: date.getDate().toString()});
+    const expectedDateLocator = this.page.locator(".datepicker tbody.td.day").filter({ hasText: date.getDate().toString() });
     await expectedDateLocator.click();
   }
 
@@ -134,6 +134,6 @@ export class BasePage {
     await input.locator("xpath=following-sibling::span/button").click();  //// find the calendar button associated with this input
   }
 
-  
+
 
 }

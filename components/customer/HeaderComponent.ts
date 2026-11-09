@@ -32,7 +32,7 @@ export class HeaderComponent {
 
         this.myAccountMenu = topLinks.locator('a.dropdown-toggle');
 
-        this.myAccountLink = topLinks.locator('.dropdown-menu').getByRole('link', {name: 'My Account'});
+        this.myAccountLink = topLinks.locator('.dropdown-menu').getByRole('link', { name: 'My Account' });
 
         this.downloadsLink = topLinks.getByRole('link', { name: 'Downloads' });
 

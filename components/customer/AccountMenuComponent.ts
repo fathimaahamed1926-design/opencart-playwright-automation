@@ -2,8 +2,6 @@ import { Locator, Page } from '@playwright/test';
 
 export class AccountMenuComponent {
 
-    private readonly page: Page;
-
     private readonly loginLink: Locator;
     private readonly registerLink: Locator;
     private readonly forgottenPasswordLink: Locator;
@@ -20,35 +18,33 @@ export class AccountMenuComponent {
 
     constructor(page: Page) {
 
-        this.page = page;
-
         const accountMenu = page.locator('#column-right');
 
         this.loginLink = accountMenu.getByRole('link', { name: 'Login' });
 
         this.registerLink = accountMenu.getByRole('link', { name: 'Register' });
 
-        this.forgottenPasswordLink = accountMenu.getByRole('link', {name: 'Forgotten Password'});
+        this.forgottenPasswordLink = accountMenu.getByRole('link', { name: 'Forgotten Password' });
 
-        this.myAccountLink = accountMenu.getByRole('link', { name: 'My Account'});
+        this.myAccountLink = accountMenu.getByRole('link', { name: 'My Account' });
 
-        this.addressBookLink = accountMenu.getByRole('link', { name: 'Address Book'});
+        this.addressBookLink = accountMenu.getByRole('link', { name: 'Address Book' });
 
-        this.wishListLink = accountMenu.getByRole('link', { name: 'Wish List'});
+        this.wishListLink = accountMenu.getByRole('link', { name: 'Wish List' });
 
-        this.orderHistoryLink = accountMenu.getByRole('link', {name: 'Order History'});
+        this.orderHistoryLink = accountMenu.getByRole('link', { name: 'Order History' });
 
-        this.downloadsLink = accountMenu.getByRole('link', {  name: 'Downloads'});
+        this.downloadsLink = accountMenu.getByRole('link', { name: 'Downloads' });
 
-        this.recurringPaymentsLink = accountMenu.getByRole('link', {  name: 'Recurring payments'});
+        this.recurringPaymentsLink = accountMenu.getByRole('link', { name: 'Recurring payments' });
 
-        this.rewardPointsLink = accountMenu.getByRole('link', {  name: 'Reward Points'});
+        this.rewardPointsLink = accountMenu.getByRole('link', { name: 'Reward Points' });
 
-        this.returnsLink = accountMenu.getByRole('link', {name: 'Returns'});
+        this.returnsLink = accountMenu.getByRole('link', { name: 'Returns' });
 
-        this.transactionsLink = accountMenu.getByRole('link', {name: 'Transactions'});
+        this.transactionsLink = accountMenu.getByRole('link', { name: 'Transactions' });
 
-        this.newsletterLink = accountMenu.getByRole('link', {name: 'Newsletter'});
+        this.newsletterLink = accountMenu.getByRole('link', { name: 'Newsletter' });
 
     }
 

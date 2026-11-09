@@ -9,14 +9,14 @@ export class LoginPage extends BasePage {
 
     constructor(page: Page) {
         super(page);  // use the parent class constructor to initialize the page property
-        
+
         // Initialize locators with CSS selectors
         this.customerEmailAddress = page.getByRole('textbox', { name: 'E-Mail Address' });
         this.customerPassword = page.getByRole('textbox', { name: 'Password' });
         this.loginButton = page.getByRole('button', { name: 'Login' });
-        this.loginErrorMessage=page.getByRole('alert', { name: 'Error' });
+        this.loginErrorMessage = page.getByRole('alert', { name: 'Error' });
     }
-    
+
     async setEmail(email: string): Promise<void> {
         await this.customerEmailAddress.fill(email);
     }

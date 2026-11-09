@@ -17,7 +17,7 @@ export class ProductDetailsComponent {
     this.inputQuantity = this.page.locator('#input-quantity');
   }
 
-  async setInputQuantity(quantity:number):Promise<void>{
+  async setInputQuantity(quantity: number): Promise<void> {
     await this.inputQuantity.fill(quantity.toString());
   }
 
@@ -44,15 +44,15 @@ export class ProductDetailsComponent {
   async getBrand() {
     return this.detailsList.locator("li").filter({ hasText: "Brand" }).locator("a").innerText();
   }
-  
+
   async addToCart() {
     await (this.addToCartButton).click();
   }
 
   async addToCartIfProductIsAvailable() {
     const productAvailable = await this.verifyProductIsInStock();
-    if(productAvailable){
-    await this.addToCart();
+    if (productAvailable) {
+      await this.addToCart();
     }
   }
 
@@ -65,16 +65,15 @@ export class ProductDetailsComponent {
   }
 
   async compareThisProduct() {
-      await this.compareThisProductButton.click(); 
+    await this.compareThisProductButton.click();
   }
 
   async verifyProductIsInStock(): Promise<boolean> {
     const availability = await this.getAvailability();
-    if(availability==="In Stock")
-    {
+    if (availability === "In Stock") {
       return true;
-    } else{
+    } else {
       return false;
     }
-}
+  }
 }

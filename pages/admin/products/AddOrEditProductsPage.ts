@@ -40,17 +40,17 @@ export class AddOrEditProductsPage extends AdminBasePage {
         await this.modelInput.fill(model);
     }
 
-     async getProductName() : Promise<string>{
+    async getProductName(): Promise<string> {
 
         return await this.productNameInput.inputValue();
     }
 
-    async getMetaTitle() : Promise<string> {
+    async getMetaTitle(): Promise<string> {
 
         return await this.metaTitleInput.inputValue();
     }
 
-    async getModel() : Promise<string> {
+    async getModel(): Promise<string> {
 
         await this.dataTab.click();
 

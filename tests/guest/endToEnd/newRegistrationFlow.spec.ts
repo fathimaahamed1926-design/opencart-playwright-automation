@@ -1,4 +1,4 @@
-import { test} from "../../../fixtures/testData/registration.fixture"
+import { test } from "../../../fixtures/testData/registration.fixture"
 
 test.describe("Registration flow of a new cusstomer", () => {
   test("New customer can register a new account", async ({ registerPage, randomRegistrationData, myAccountPage, homePage, loginPage }) => {
@@ -35,7 +35,7 @@ test.describe("Registration flow of a new cusstomer", () => {
     await homePage.verifyHomePageLoaded();
 
     await homePage.header.clickLogin();
-    await loginPage.login(email,password);
+    await loginPage.login(email, password);
 
     await myAccountPage.verifyPageLoaded();
 

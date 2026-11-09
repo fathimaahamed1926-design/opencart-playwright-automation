@@ -1,8 +1,8 @@
-import {Page, Locator, expect} from "@playwright/test"
+import { Page, Locator, expect } from "@playwright/test"
 import { BasePage } from "../../BasePage";
 import { AlertComponent } from "../../../components/common/AlertComponent";
 
-export class ForgotPasswordPage extends BasePage{
+export class ForgotPasswordPage extends BasePage {
 
   readonly alert: AlertComponent;
   private readonly registeredEmailAddress: Locator;
@@ -22,11 +22,11 @@ export class ForgotPasswordPage extends BasePage{
     await this.registeredEmailAddress.fill(emailAddress);
   }
 
-  async clickReset(){
+  async clickReset() {
     await this.resetButton.click();
   }
 
-  async resetPassword(emailAddress:string) {
+  async resetPassword(emailAddress: string) {
     await this.setRegEmailAddress(emailAddress);
     await this.clickReset();
   }
@@ -37,7 +37,7 @@ export class ForgotPasswordPage extends BasePage{
 
   async verifyForgotPasswordPageLoaded() {
     await this.verifyURLContains('route=common/forgotten');
-    await expect(this.registeredEmailAddress).toBeVisible();      
+    await expect(this.registeredEmailAddress).toBeVisible();
   }
 
 }

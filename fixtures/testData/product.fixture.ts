@@ -1,17 +1,17 @@
 import { TestProduct } from "../../types/types";
 import { ProductDatabaseHelper } from "../../utils/database/ProductDatabaseHelper";
 import { RandomDataGenerator } from "../../utils/randomDataGenerator";
-import {test as adminTest } from "../admin.fixture";
+import { test as adminTest } from "../admin.fixture";
 
-type productFixtures= {
+type productFixtures = {
   disposableProduct: TestProduct;
   productTestData: TestProduct;
 };
 
-export const test= adminTest.extend<productFixtures>({
-  disposableProduct:async({productsPage, addOrEditProductsPage}, use) => {
-    const productName= RandomDataGenerator.generateRandomProductName();
-    const model= RandomDataGenerator.generateRandomProductModel();
+export const test = adminTest.extend<productFixtures>({
+  disposableProduct: async ({ productsPage, addOrEditProductsPage }, use) => {
+    const productName = RandomDataGenerator.generateRandomProductName();
+    const model = RandomDataGenerator.generateRandomProductModel();
 
     await productsPage.addNewProduct();
 
@@ -21,12 +21,12 @@ export const test= adminTest.extend<productFixtures>({
       metaTagTitle: productName
     });
 
-    await use({productName,model});
+    await use({ productName, model });
 
     await ProductDatabaseHelper.deleteProduct(productName);
   },
 
-  productTestData:async({productsPage, addOrEditProductsPage}, use) => {
+  productTestData: async ({ }, use) => {
     const product = {
       productName: RandomDataGenerator.generateRandomProductName(),
       model: RandomDataGenerator.generateRandomProductModel()
@@ -35,10 +35,10 @@ export const test= adminTest.extend<productFixtures>({
     await use(product);
 
     await ProductDatabaseHelper.deleteProduct(product.productName);
-   
+
   }
 })
 
-export {expect} from "@playwright/test";
+export { expect } from "@playwright/test";
 
 

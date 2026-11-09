@@ -2,8 +2,6 @@ import { Locator, Page } from '@playwright/test';
 
 export class FooterComponent {
 
-    private readonly page: Page;
-
     private readonly aboutUsLink: Locator;
     private readonly myAccountLink: Locator;
     private readonly orderHistoryLink: Locator;
@@ -18,8 +16,6 @@ export class FooterComponent {
     private readonly specialsLink: Locator;
 
     constructor(page: Page) {
-
-        this.page = page;
 
         const footer = page.getByRole('contentinfo');
 
@@ -41,7 +37,7 @@ export class FooterComponent {
 
         this.brandsLink = footer.getByRole('link', { name: 'Brands' });
 
-        this.giftCertificatesLink = footer.getByRole('link', {name: 'Gift Certificates'});
+        this.giftCertificatesLink = footer.getByRole('link', { name: 'Gift Certificates' });
 
         this.affiliateLink = footer.getByRole('link', { name: 'Affiliate' });
 
@@ -67,7 +63,7 @@ export class FooterComponent {
 
     async navigateToWishlist(): Promise<void> {
         await this.wishlistLink.click();
-    } 
+    }
 
     async navigateToContactUs(): Promise<void> {
         await this.contactUsLink.click();

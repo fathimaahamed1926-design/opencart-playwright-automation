@@ -1,7 +1,7 @@
 import { Locator, Page } from "@playwright/test";
 
 export class AdminSidebarComponent {
-  private readonly page: Page;
+    private readonly page: Page;
 
     //================ Main Menus ================//
 
@@ -10,7 +10,7 @@ export class AdminSidebarComponent {
     private readonly salesMenu: Locator;
     private readonly customersMenu: Locator;
 
-   //================ Catalog ================//
+    //================ Catalog ================//
 
     private readonly categoriesMenu: Locator;
     private readonly productsMenu: Locator;
@@ -38,9 +38,9 @@ export class AdminSidebarComponent {
     private readonly customFieldsMenu: Locator;
 
     constructor(page: Page) {
-      this.page = page;
+        this.page = page;
 
-       //---------------- Main ----------------//
+        //---------------- Main ----------------//
 
         this.dashboardMenu = page.locator('#menu-dashboard');
         this.catalogMenu = page.locator('#menu-catalog');
@@ -78,12 +78,12 @@ export class AdminSidebarComponent {
 
     private async openSubMenu(parentMenu: Locator, subMenu: Locator): Promise<void> {
 
-      const expanded = await parentMenu.getAttribute('aria-expanded');
-      if (expanded !== 'true') {
-        await parentMenu.click();
-      }
-      await subMenu.waitFor({ state: 'visible' });
-      await subMenu.click();
+        const expanded = await parentMenu.getAttribute('aria-expanded');
+        if (expanded !== 'true') {
+            await parentMenu.click();
+        }
+        await subMenu.waitFor({ state: 'visible' });
+        await subMenu.click();
     }
 
     //======= Main Navigation =========
@@ -132,7 +132,7 @@ export class AdminSidebarComponent {
     async openInformation() {
         await this.openSubMenu(this.catalogMenu, this.informationMenu);
     }
-    
+
     // ======= Sales =========
     async openOrders() {
         await this.openSubMenu(this.salesMenu, this.ordersMenu);
@@ -149,7 +149,7 @@ export class AdminSidebarComponent {
     async openGiftVouchers() {
         await this.openSubMenu(this.salesMenu, this.giftVouchersMenu);
     }
-    
+
     // ======= Customers =========
     async openCustomers() {
         await this.openSubMenu(this.customersMenu, this.customersListMenu);

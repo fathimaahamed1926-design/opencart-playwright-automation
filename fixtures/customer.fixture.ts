@@ -18,13 +18,13 @@ type customerFixtures = {
   checkoutPage: CheckoutPage;
   myAccountPage: MyAccountPage;
   registerPage: RegisterPage;
-  wishListPage:WishlistPage;
-  addressBookPage:AddressBookPage;
-  purchaseFlow:PurchaseFlow;
+  wishListPage: WishlistPage;
+  addressBookPage: AddressBookPage;
+  purchaseFlow: PurchaseFlow;
 }
 
 export const test = base.extend<customerFixtures>({
-  homePage:async({page}, use)=> {
+  homePage: async ({ page }, use) => {
     await use(new HomePage(page));
   },
   /*loginPage:async({page},use) => {   //no need to instantiate loginpage as we use storage state authentication 
@@ -45,17 +45,17 @@ export const test = base.extend<customerFixtures>({
   myAccountPage: async ({ page }, use) => {
     await use(new MyAccountPage(page));
   },
-  registerPage: async({page}, use)=> {
+  registerPage: async ({ page }, use) => {
     await use(new RegisterPage(page));
   },
-  wishListPage:async({page},use)=> {
+  wishListPage: async ({ page }, use) => {
     await use(new WishlistPage(page));
   },
-  addressBookPage:async({page},use)=> {
+  addressBookPage: async ({ page }, use) => {
     await use(new AddressBookPage(page));
   },
-  purchaseFlow:async({homePage,productPage,shoppingCartPage,checkoutPage}, use)=> {
-    await use(new PurchaseFlow(homePage,productPage,shoppingCartPage,checkoutPage));
+  purchaseFlow: async ({ homePage, productPage, shoppingCartPage, checkoutPage }, use) => {
+    await use(new PurchaseFlow(homePage, productPage, shoppingCartPage, checkoutPage));
   }
 })
 export { expect } from "@playwright/test";

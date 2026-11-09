@@ -40,12 +40,12 @@ export class AdminHeaderComponent {
     async openNotifications(): Promise<void> {
         await this.openCartHomePageLink.click();
     }
-    
+
     async openDocumentation(): Promise<void> {
         await this.openCartDocumentationLink.click();
     }
 
     async openSupportForum(): Promise<void> {
         await this.openCartSupportForumLink.click();
-    } 
+    }
 }

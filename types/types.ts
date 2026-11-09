@@ -1,4 +1,4 @@
-import { ProductStatus } from "../enums/enums";              
+import { ProductStatus } from "../enums/enums";
 
 export interface BillingInfo {
   firstName: string;
@@ -30,20 +30,20 @@ export interface LoginCredentials {
 }
 
 export interface ProductFilter {
-    productName?: string;
-    model?: string;
-    price?: number;
-    quantity?: number;
-    status?: ProductStatus
+  productName?: string;
+  model?: string;
+  price?: number;
+  quantity?: number;
+  status?: ProductStatus
 }
 
 export interface OrderFilter {
-    orderId?: string;
-    customer?: string;
-    orderStatus?: string;
-    total?: number;
-    dateAdded?: string;
-    dateModified?: string;
+  orderId?: string;
+  customer?: string;
+  orderStatus?: string;
+  total?: number;
+  dateAdded?: string;
+  dateModified?: string;
 }
 
 export interface CreateProductData {
@@ -62,17 +62,17 @@ export interface TestProduct {
 }
 
 export interface NewCustomerDetails {
-  firstName?:string;
-  lastName?:string;
-  email:string;
-  telephone:number;
-  password?:string;
-  passwordConfirm?:string;
-  addressDetails:BillingInfo;
+  firstName?: string;
+  lastName?: string;
+  email: string;
+  telephone: number;
+  password?: string;
+  passwordConfirm?: string;
+  addressDetails: BillingInfo;
 }
 
 
 export interface ConfirmPassword {
-  password:string;
-  passwordConfirm:string;
+  password: string;
+  passwordConfirm: string;
 }

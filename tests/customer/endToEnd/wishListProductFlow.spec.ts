@@ -1,10 +1,10 @@
-import {test} from "../../../fixtures/customer.fixture"
-test.describe("end to end tests related to wish list", ()=> {
-  test("customer can add and remove a product to or from wishlist", async({homePage, myAccountPage, productPage, wishListPage})=> {
-    const productName="MacBook"
+import { test } from "../../../fixtures/customer.fixture"
+test.describe("end to end tests related to wish list", () => {
+  test("customer can add and remove a product to or from wishlist", async ({ homePage, myAccountPage, productPage, wishListPage }) => {
+    const productName = "MacBook"
     await homePage.openHomePage();
     await myAccountPage.customerAccount.header.searchProduct(productName);
-    const product= await productPage.getProductByName(productName);
+    const product = await productPage.getProductByName(productName);
     await product.addToWishList();
     await productPage.verifyWishlistAddedSuccessMessage(productName);
     await myAccountPage.customerAccount.header.navigateToWishlist();

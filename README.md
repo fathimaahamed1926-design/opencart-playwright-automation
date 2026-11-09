@@ -175,7 +175,7 @@ ADD → VERIFY → EDIT → VERIFY → DELETE → VERIFY
 
 The database cleanup only removes test data that remains after the test.
 
-# Successful test:
+## Successful test:
 
 UI creates address
       ↓
@@ -192,7 +192,7 @@ Address no longer exists
 No database deletion required
 
 
-# Failed test:
+## Failed test:
 
 If a test fails before the UI deletion is completed:
 
@@ -434,6 +434,70 @@ The following topics remain planned and are not represented as completed functio
 - API contract testing and backward-compatibility checks.
 - Additional request validation and negative/boundary scenarios.
 - Further API workflows such as order operations, if required by the project scope.
+
+### Negative Customer Registration Testing
+
+Negative test scenarios were created to verify that the customer registration endpoint correctly validates invalid, incomplete, and duplicate registration data.
+
+The tests use Postman, dynamic test data, environment variables, and response assertions to validate both HTTP responses and application-level validation messages.
+
+| Test Scenario      | Test Data / Condition           | Expected Result                                             |
+| ------------------ | ------------------------------- | ----------------------------------------------------------- |
+| Missing First Name | `firstname` omitted             | Registration rejected with First Name validation message    |
+| Missing Last Name  | `lastname` omitted              | Registration rejected with Last Name validation message     |
+| Missing Email      | `email` omitted                 | Registration rejected with Email validation message         |
+| Missing Password   | `password` omitted              | Registration rejected with Password validation message      |
+| Password Mismatch  | password mismatch               | Registration rejected with password confirmation validation |
+| Invalid Email      | Invalid email format supplied   | Registration rejected with invalid email validation message |
+| Duplicate Email    | Email id already registered     | Registration rejected with duplicate email warning          |
+| Reject Terms       | uncheck Privacy Policy          | Registration rejected with agreement warning                |
+
+
+The negative tests verify application behaviour rather than relying solely on HTTP status codes.
+
+For example, the registration endpoint can return:
+
+**HTTP 200 OK**
+
+while still rejecting the registration because the application returns the registration page containing a validation error.
+
+Therefore, response-body assertions are used to verify the actual business outcome.
+
+#### Example:
+
+pm.test("Privacy policy agreement error is displayed", function () {
+    pm.expect(pm.response.text()).to.include(
+        "Warning: You must agree to the Privacy Policy!"
+    );
+});
+
+pm.test("Registration is rejected and ccount is not created", function () {
+    pm.expect(pm.response.text()).to.not.include(
+        "Your Account Has Been Created!"
+    );
+});
+
+#### Key Findings
+- Required-field validation was tested for First Name, Last Name, Email, and Password.
+- Password confirmation validation was tested using mismatched passwords.
+- Email format validation was tested using an invalid email address.
+- Duplicate-account handling was verified using an already registered email address.
+- Privacy Policy/account agreement validation was tested by omitting the agree parameter from the request.
+
+The tests demonstrate that HTTP 200 does not necessarily mean that the registration was successful; the application-level response must also be validated.
+
+#### Test Coverage
+
+Customer Registration – Negative Testing
+
+✓ Missing First Name
+✓ Missing Last Name
+✓ Missing Email
+✓ Missing Password
+✓ Password Mismatch
+✓ Invalid Email
+✓ Duplicate Email
+✓ Reject Terms / Privacy Policy
 
 ---
 

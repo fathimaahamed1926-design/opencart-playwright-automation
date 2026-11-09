@@ -1,4 +1,4 @@
-import {Page, Locator, expect} from "@playwright/test";
+import { Page, Locator, expect } from "@playwright/test";
 import { BasePage } from "../../BasePage";
 import { HeaderComponent } from "../../../components/customer/HeaderComponent";
 import { FooterComponent } from "../../../components/customer/FooterComponent";

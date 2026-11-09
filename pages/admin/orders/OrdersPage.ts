@@ -27,7 +27,7 @@ export class OrdersPage extends AdminBasePage {
     this.orderTable = page.locator(".table-responsive table");
     this.orderRows = page.locator("table tbody tr");
 
-    this.printShippingButton= page.locator('#button-shipping');
+    this.printShippingButton = page.locator('#button-shipping');
     this.printInvoiceButton = page.locator('#button-invoice');
     this.addNewOrderButton = page.locator("a[data-original-title='Add New']");
 
@@ -52,19 +52,19 @@ export class OrdersPage extends AdminBasePage {
     return this.getOrderIdCell(orderId).locator("xpath=ancestor::tr");
   }
 
-  private getCheckbox(orderId: string) : Locator {
+  private getCheckbox(orderId: string): Locator {
     return this.getOrderIdRow(orderId).locator(("input[type='checkbox']"));
   }
 
-  private getViewButton(orderId: string) : Locator {
+  private getViewButton(orderId: string): Locator {
     return this.getOrderIdRow(orderId).locator("a[data-original-title='View']");
   }
 
-  private getDropDownToggleButton(orderId: string) : Locator {
+  private getDropDownToggleButton(orderId: string): Locator {
     return this.getOrderIdRow(orderId).locator("button[data-toggle='dropdown']");
   }
 
-  private getCell(orderId:string, columnIndex:number):Locator{
+  private getCell(orderId: string, columnIndex: number): Locator {
     return this.getOrderIdRow(orderId).locator("td").nth(columnIndex);
   }
 
@@ -103,7 +103,7 @@ export class OrdersPage extends AdminBasePage {
     await this.printShippingButton.click();
   }
 
-  async printInvoice(orderId:string) {
+  async printInvoice(orderId: string) {
     await this.getCheckbox(orderId).check();
     await this.printInvoiceButton.click();
   }
@@ -113,22 +113,22 @@ export class OrdersPage extends AdminBasePage {
   }
 
   async filterOrders(filterOptions: OrderFilter) {
-    if(filterOptions.orderId !== undefined){
-    await this.orderIdInput.fill(filterOptions.orderId);
+    if (filterOptions.orderId !== undefined) {
+      await this.orderIdInput.fill(filterOptions.orderId);
     }
-    if(filterOptions.customer !== undefined){
+    if (filterOptions.customer !== undefined) {
       await this.customerInput.fill(filterOptions.customer);
     }
-    if(filterOptions.orderStatus !== undefined){
+    if (filterOptions.orderStatus !== undefined) {
       await this.orderStatusDropdown.selectOption(filterOptions.orderStatus);
     }
-    if(filterOptions.total !== undefined) {
+    if (filterOptions.total !== undefined) {
       await this.totalInput.fill(filterOptions.total.toString());
     }
-    if(filterOptions.dateAdded !== undefined) {
+    if (filterOptions.dateAdded !== undefined) {
       await this.dateAddedInput.fill(filterOptions.dateAdded);
     }
-    if(filterOptions.dateModified !== undefined) {
+    if (filterOptions.dateModified !== undefined) {
       await this.dateModifiedInput.fill(filterOptions.dateModified);
     }
     await this.filterButton.click();

@@ -1,8 +1,8 @@
-import {createPool, Pool,ResultSetHeader } from "mysql2/promise"
+import { createPool, Pool, ResultSetHeader } from "mysql2/promise"
 import { Env } from "../environment";
 
-export class DatabaseHelper{
-  private static readonly pool:Pool = createPool({
+export class DatabaseHelper {
+  private static readonly pool: Pool = createPool({
     host: Env.DB_HOST,
     user: Env.DB_USERNAME,
     password: Env.DB_PASSWORD,
@@ -10,15 +10,15 @@ export class DatabaseHelper{
     port: Number(Env.DB_PORT),
 
     waitForConnections: true,
-    connectionLimit:5
+    connectionLimit: 5
   });
 
   static async query<T>(
-    sql:string,
-    params: unknown[]=[]
+    sql: string,
+    params: unknown[] = []
   ): Promise<T[]> {
-    
-    const [rows]= await this.pool.query(
+
+    const [rows] = await this.pool.query(
       sql,
       params
     );
@@ -27,8 +27,8 @@ export class DatabaseHelper{
   }
 
   static async execute(
-    sql:string,
-    params:any[]=[]
+    sql: string,
+    params: any[] = []
   ): Promise<ResultSetHeader> {
 
     const [result] = await this.pool.execute(

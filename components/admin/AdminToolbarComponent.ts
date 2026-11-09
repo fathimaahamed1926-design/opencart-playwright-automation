@@ -75,7 +75,7 @@ export class AdminToolbarComponent {
     return await this.cancelButton.isVisible();
   }
 
-  async isCopyVisible() : Promise<boolean> {
+  async isCopyVisible(): Promise<boolean> {
     return await this.copyButton.isVisible();
   }
 

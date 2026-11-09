@@ -20,3 +20,8 @@ export const AddressMessages= {
     ADDRESS_DELETED: "Your address has been successfully deleted",
     DEFAULT_ADDRESS_DELETE_WARNING: "Warning: You can not delete your default address!"
 } as const;
+
+export const RegistrationMessages = {
+    New_User_Registered: "Your Account Has Been Created!",
+    Duplicate_User_Rejected: "Warning: E-Mail Address is already registered!"
+} as const;

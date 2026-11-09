@@ -2,8 +2,8 @@
   "productFilter": {
     "productName": "",
     "model": "",
-    "price": "" ,
+    "price": "",
     "quantity": "",
-    "status" : ""
+    "status": ""
   }
 }

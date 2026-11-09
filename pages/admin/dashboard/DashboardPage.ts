@@ -1,4 +1,4 @@
-import {Page, Locator, expect} from "@playwright/test"
+import { Page, Locator, expect } from "@playwright/test"
 import { AdminBasePage } from "../AdminBasePage";
 
 export class DashboardPage extends AdminBasePage {
@@ -21,12 +21,12 @@ export class DashboardPage extends AdminBasePage {
     await this.page.goto("");
   }
 
-  async verifyDashboardLoaded(){
+  async verifyDashboardLoaded() {
     await this.verifyURLContains("route=common/dashboard");
     await expect(this.dashboardHeading).toBeVisible();
   }
 
-  async getTotalOrders(){
+  async getTotalOrders() {
     return (this.getNumber(this.totalOrdersValue));
   }
 

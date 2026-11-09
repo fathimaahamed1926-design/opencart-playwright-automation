@@ -24,13 +24,13 @@ test.describe("Admin Product Related Tests", () => {
   });
 
   test("Admin can filter products by status", async ({ productsPage }) => {
-    await productsPage.filterProducts({status:ProductStatus.Enabled});
+    await productsPage.filterProducts({ status: ProductStatus.Enabled });
 
-    const displayedProductStatusus= await productsPage.getDisplayedProductStatuses();
+    const displayedProductStatusus = await productsPage.getDisplayedProductStatuses();
 
     expect(displayedProductStatusus.length).toBeGreaterThan(0);
 
-    for(const status of displayedProductStatusus) {
+    for (const status of displayedProductStatusus) {
       expect(status).toBe(ProductStatus.Enabled);
     }
   })
@@ -46,8 +46,8 @@ test.describe("Admin Product Related Tests", () => {
     await productsPage.verifyProductExists(productTestData.productName, true); // Verify product exists after adding
   });
 
-  test("Admin can read existing product details", async({productsPage, addOrEditProductsPage})=> {
-    const [expectedProductName, expectedMetaTagTitle,expectedModel ]= ["iPod Classic", "iPod Classic", "product 20"];
+  test("Admin can read existing product details", async ({ productsPage, addOrEditProductsPage }) => {
+    const [expectedProductName, expectedMetaTagTitle, expectedModel] = ["iPod Classic", "iPod Classic", "product 20"];
 
     await productsPage.editProduct(expectedProductName);
 
@@ -58,10 +58,10 @@ test.describe("Admin Product Related Tests", () => {
     expect(actualProductName).toBe(expectedProductName);
     expect(actualMetaTagTitle).toBe(expectedMetaTagTitle);
     expect(actualModel).toBe(expectedModel);
-  }); 
+  });
 
-  test("Admin can update existing product details", async({productsPage, addOrEditProductsPage, disposableProduct})=> {
-    
+  test("Admin can update existing product details", async ({ productsPage, addOrEditProductsPage, disposableProduct }) => {
+
     const newModelName = RandomDataGenerator.generateRandomProductModel();
     await productsPage.editProduct(disposableProduct.productName);
 
@@ -73,8 +73,8 @@ test.describe("Admin Product Related Tests", () => {
     expect(updatedModelName).toBe(newModelName);
   });
 
-  test("Admin can delete an existing product", async({productsPage, disposableProduct})=> {
-    
+  test("Admin can delete an existing product", async ({ productsPage, disposableProduct }) => {
+
     await productsPage.deleteProduct(disposableProduct.productName);
     await productsPage.alert.verifySuccessMessage(ProductMessages.PRODUCT_DELETED);
     await productsPage.verifyProductExists(disposableProduct.productName, false);
@@ -89,17 +89,17 @@ test.describe("Admin UI-Database Integration", () => {
     await productsPage.verifyProductPageLoaded();
   });
 
-  test("Admin created product can be found in database", async({disposableProduct})=> {
+  test("Admin created product can be found in database", async ({ disposableProduct }) => {
     const adminCreatedProduct = disposableProduct.productName;
     const adminCreatedModel = disposableProduct.model;
 
     const dbProductDetails = await ProductDatabaseHelper.getProductDetails(adminCreatedProduct);
     expect(dbProductDetails).not.toBeNull();
-    if(!dbProductDetails){
+    if (!dbProductDetails) {
       throw new Error(
-      `Product '${adminCreatedProduct}' was not found in database`
-    );
-  }
+        `Product '${adminCreatedProduct}' was not found in database`
+      );
+    }
     expect(dbProductDetails.productName).toBe(adminCreatedProduct);
     expect(dbProductDetails.model).toBe(adminCreatedModel);
     expect(dbProductDetails.metaTitle).toBe(adminCreatedProduct);
@@ -107,9 +107,9 @@ test.describe("Admin UI-Database Integration", () => {
     expect(Number(dbProductDetails.quantity)).toBe(1);
     expect(dbProductDetails.status).toBe(1);
 
-  });  
+  });
 
-  test("Admin updated product details are reflected in database", async({productsPage, addOrEditProductsPage, disposableProduct})=> {
+  test("Admin updated product details are reflected in database", async ({ productsPage, addOrEditProductsPage, disposableProduct }) => {
     const newModelName = RandomDataGenerator.generateRandomProductModel();
     await productsPage.editProduct(disposableProduct.productName);
     await addOrEditProductsPage.setModel(newModelName);
@@ -117,18 +117,18 @@ test.describe("Admin UI-Database Integration", () => {
 
     const dbProductDetails = await ProductDatabaseHelper.getProductDetails(disposableProduct.productName);
     expect(dbProductDetails).not.toBeNull();
-    if(!dbProductDetails){
+    if (!dbProductDetails) {
       throw new Error(
-      `Product '${disposableProduct.productName}' was not found in database`
-    );  
-  }
+        `Product '${disposableProduct.productName}' was not found in database`
+      );
+    }
     expect(dbProductDetails.model).toBe(newModelName);
 
   });
 
-  test("Admin deleted product removed from the database", async({productsPage, disposableProduct})=> {
-     await productsPage.deleteProduct(disposableProduct.productName);
-      const dbProductDetails = await ProductDatabaseHelper.getProductDetails(disposableProduct.productName);  
-      expect(dbProductDetails).toBeNull();
+  test("Admin deleted product removed from the database", async ({ productsPage, disposableProduct }) => {
+    await productsPage.deleteProduct(disposableProduct.productName);
+    const dbProductDetails = await ProductDatabaseHelper.getProductDetails(disposableProduct.productName);
+    expect(dbProductDetails).toBeNull();
   })
 });

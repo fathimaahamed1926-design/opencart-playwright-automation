@@ -28,3 +28,20 @@ Implemented Postman API tests for the OpenCart cart workflow.
 
 The complete workflow is executed using Postman Collection Runner with
 requests chained through collection variables.
+
+## Test Design Techniques
+
+### Equivalence Partitioning
+
+Input values were grouped into representative equivalence
+classes, including negative numbers, zero, positive integers,
+decimal values, and non-numeric values.
+
+Representative values were selected from each partition to
+reduce redundant testing while maintaining meaningful coverage.
+
+### Boundary Value Analysis
+
+Boundary and extreme values were tested around the quantity
+input, including zero, positive values, negative values,
+decimal values, and a very large quantity.

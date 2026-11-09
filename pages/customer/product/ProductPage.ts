@@ -1,4 +1,4 @@
-import {Locator, Page, expect} from "@playwright/test";
+import { Locator, Page, expect } from "@playwright/test";
 import { BasePage } from "../../BasePage"
 import { ProductCard } from "../../../components/customer/ProductCardComponent";
 import { AlertComponent } from "../../../components/common/AlertComponent";
@@ -22,23 +22,23 @@ export class ProductPage extends BasePage {
   }
 
   // Method to get a product card by its name and return an instance of ProductCard class 
-  async getProductByName(productName:string) : Promise<ProductCard> {
-    const card = this.productCards.filter({has: this.page.getByRole('link', {name: productName, exact:true})});
+  async getProductByName(productName: string): Promise<ProductCard> {
+    const card = this.productCards.filter({ has: this.page.getByRole('link', { name: productName, exact: true }) });
     await expect(card).toHaveCount(1);
     return new ProductCard(card);
   }
 
 
-  async sortProductsBy(option:string): Promise<void> {
-    await this.sortByDropdown.selectOption({label: option});
+  async sortProductsBy(option: string): Promise<void> {
+    await this.sortByDropdown.selectOption({ label: option });
   }
 
-  async verifyProductAddedSuccessMessage(productName:string) {
+  async verifyProductAddedSuccessMessage(productName: string) {
     await this.alert.verifySuccessMessage(`Success: You have added ${productName} to your shopping cart!`);
   }
 
-  async verifyWishlistAddedSuccessMessage(productName:string) {
-        await this.alert.verifySuccessMessage(`Success: You have added ${productName} to your wish list!`);
-    }
+  async verifyWishlistAddedSuccessMessage(productName: string) {
+    await this.alert.verifySuccessMessage(`Success: You have added ${productName} to your wish list!`);
+  }
 
 }

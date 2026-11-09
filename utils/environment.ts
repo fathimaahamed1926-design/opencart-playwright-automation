@@ -17,7 +17,7 @@ export class Env {
     urls: {
       customer: Env.CUSTOMER_URL,            // Base URL for the application under test, used for navigating to the main site. Env.CUSTOMER_URL is loaded from the .env file and must be defined for the tests to run successfully
       admin: Env.ADMIN_URL,
-  },
+    },
     db: {
       host: Env.DB_HOST,
       user: Env.DB_USERNAME,
@@ -29,9 +29,9 @@ export class Env {
 
   public static validate() {
     const isDemo = process.env.CUSTOMER_URL?.includes('demo.opencart.com'); // Check if the CUSTOMER_URL contains 'demo.opencart.com' to determine if we are running against the official demo environment
-    const required= isDemo? ['CUSTOMER_URL', 'ADMIN_URL'] : [ 'CUSTOMER_URL', 'ADMIN_URL', 'DB_HOST', 'DB_NAME' ]; // List of required environment variables
+    const required = isDemo ? ['CUSTOMER_URL', 'ADMIN_URL'] : ['CUSTOMER_URL', 'ADMIN_URL', 'DB_HOST', 'DB_NAME']; // List of required environment variables
     const missing: string[] = [];
-    
+
     for (const key of required) {
       if (!process.env[key]) {
         missing.push(key);
@@ -39,23 +39,23 @@ export class Env {
     }
 
     if (missing.length > 0) {
-            // ANSI Color Codes
-            const Red = "\x1b[31m";
-            const Reset = "\x1b[0m";
-            const Yellow = "\x1b[33m";
+      // ANSI Color Codes
+      const Red = "\x1b[31m";
+      const Reset = "\x1b[0m";
+      const Yellow = "\x1b[33m";
 
-            console.error(`\n${Red}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${Reset}`);
-            console.error(`${Red}❌ CONFIGURATION ERROR${Reset}`);
-            console.error(`${Yellow}The following environment variables are missing:${Reset}`);
-            missing.forEach(key => console.error(`  - ${key}`));
-            console.error(`${Yellow}Check your .env.${process.env.ENV || 'local'} file.${Reset}`);
-            console.error(`${Red}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${Reset}\n`);
+      console.error(`\n${Red}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${Reset}`);
+      console.error(`${Red}❌ CONFIGURATION ERROR${Reset}`);
+      console.error(`${Yellow}The following environment variables are missing:${Reset}`);
+      missing.forEach(key => console.error(`  - ${key}`));
+      console.error(`${Yellow}Check your .env.${process.env.ENV || 'local'} file.${Reset}`);
+      console.error(`${Red}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${Reset}\n`);
 
-            // Stop the process immediately
-            process.exit(1);
+      // Stop the process immediately
+      process.exit(1);
 
+    }
   }
-}
 }
 
 

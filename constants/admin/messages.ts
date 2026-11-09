@@ -1,7 +1,7 @@
-export const LoginMessages= {
-INVALID_CREDENTIALS: "No match for Username and/or Password.",
-LOGOUT_SUCCESS: "You have been logged off your account.",
-EXCEEDED_ATTEMPTS: "Warning: Your account has exceeded allowed number of login attempts. Please try again in 1 hour or reset password."
+export const LoginMessages = {
+    INVALID_CREDENTIALS: "No match for Username and/or Password.",
+    LOGOUT_SUCCESS: "You have been logged off your account.",
+    EXCEEDED_ATTEMPTS: "Warning: Your account has exceeded allowed number of login attempts. Please try again in 1 hour or reset password."
 } as const;
 
 export const ProductMessages = {

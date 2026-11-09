@@ -14,8 +14,8 @@ export class MyAccountPage extends BasePage {
   private readonly changePasswordLink: Locator;
   private readonly modifyAddressBookLink: Locator;
   private readonly modifyWishlistLink: Locator;
-  private readonly accountCreationSuccessMessage:Locator;
-  private readonly accountContinueButton:Locator;
+  private readonly accountCreationSuccessMessage: Locator;
+  private readonly accountContinueButton: Locator;
 
   // Orders
   private readonly orderHistoryLink: Locator;
@@ -35,13 +35,13 @@ export class MyAccountPage extends BasePage {
 
     super(page);
 
-    this.customerAccount=new CustomerAccountBasePage(page);
+    this.customerAccount = new CustomerAccountBasePage(page);
 
     this.heading = page.locator('#content').getByRole('heading', { name: 'My Account' });
 
-    this.accountCreationSuccessMessage = page.locator('#content').getByRole('heading', {name: 'Your Account Has Been Created!'});
+    this.accountCreationSuccessMessage = page.locator('#content').getByRole('heading', { name: 'Your Account Has Been Created!' });
 
-    this.accountContinueButton = page.getByRole('link', {name: 'Continue'});
+    this.accountContinueButton = page.getByRole('link', { name: 'Continue' });
 
     // === My Account ===
 
@@ -80,7 +80,7 @@ export class MyAccountPage extends BasePage {
     await expect(this.heading).toBeVisible();
   }
 
-  async openEditAccountInformation() : Promise<EditAccountPage> {
+  async openEditAccountInformation(): Promise<EditAccountPage> {
     await this.editAccountInformationLink.click();
     return new EditAccountPage(this.page);
   }
@@ -130,12 +130,12 @@ export class MyAccountPage extends BasePage {
   }
 
   async verifyAccountCreatedSuccessfully() {
-    await this.accountCreationSuccessMessage.waitFor({state:'visible', timeout:1000});
+    await this.accountCreationSuccessMessage.waitFor({ state: 'visible', timeout: 1000 });
     await this.verifyURLContains('route=account/success');
   }
 
-  async clickContinueButton(){
-    await this.accountContinueButton.waitFor({state:'visible', timeout:1000});
+  async clickContinueButton() {
+    await this.accountContinueButton.waitFor({ state: 'visible', timeout: 1000 });
     await this.accountContinueButton.click();
   }
 

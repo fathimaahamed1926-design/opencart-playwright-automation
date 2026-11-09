@@ -1,4 +1,4 @@
-import { test } from "../../../fixtures/customer.fixture";
+import { test } from "../../../fixtures/customer.fixture"
 
 
 test.describe("End to End Tests-Customer Purchase Flow", () => {
@@ -10,7 +10,7 @@ test.describe("End to End Tests-Customer Purchase Flow", () => {
 
     await purchaseFlow.navigateToShoppingCart();
 
-    await purchaseFlow.updateShoppingCart(productName,"2")
+    await purchaseFlow.updateShoppingCart(productName, "2")
 
     await purchaseFlow.proceedToCheckout();
 

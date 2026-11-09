@@ -23,8 +23,8 @@ export class WishlistPage extends CustomerAccountBasePage {
         await this.continueButton.click();
     }
 
-    private getProductRow(productName:string):Locator {
-        return this.page.locator('tr', { has: this.page.getByRole('link', {name:productName, exact:true})});
+    private getProductRow(productName: string): Locator {
+        return this.page.locator('tr', { has: this.page.getByRole('link', { name: productName, exact: true }) });
     }
 
     async removeProduct(productName: string) {
@@ -43,7 +43,7 @@ export class WishlistPage extends CustomerAccountBasePage {
     async verifyProductNotInWishlist(productName: string) {
         const productRow = this.getProductRow(productName);
         await expect(productRow).not.toBeVisible();
-    } 
+    }
 
     async verifyWishlistEmpty() {
         const emptyMessage = this.page.locator('#content').getByText('Your wish list is empty.');

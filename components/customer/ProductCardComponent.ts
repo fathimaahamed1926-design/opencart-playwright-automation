@@ -1,10 +1,9 @@
-import { Locator, Page } from "@playwright/test";
-import { AlertComponent } from "../common/AlertComponent";
+import { Locator } from "@playwright/test";
 
 export class ProductCard {
 
     constructor(private readonly container: Locator) {
-    
+
     }
 
     private get title() {
