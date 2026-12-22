@@ -11,6 +11,9 @@ export class Env {
   public static readonly ADMIN_URL: string = process.env.ADMIN_URL!;
   public static readonly ADMIN_USERNAME: string = process.env.ADMIN_USERNAME!;
   public static readonly ADMIN_PASSWORD: string = process.env.ADMIN_PASSWORD!;
+  public static readonly OPENCART_API_USERNAME: string = process.env.OPENCART_API_USERNAME!;
+  public static readonly OPENCART_API_KEY: string = process.env.OPENCART_API_KEY!;
+
 
   // Add more environment variables as needed
   public static readonly config = {
@@ -56,6 +59,21 @@ export class Env {
 
     }
   }
+
+  public static validateApiCredentials() {
+  const required = [
+    'OPENCART_API_USERNAME',
+    'OPENCART_API_KEY'
+  ];
+
+  const missing = required.filter(key => !process.env[key]);
+
+  if (missing.length > 0) {
+    throw new Error(
+      `Missing API environment variables: ${missing.join(', ')}`
+    );
+  }
+}
 }
 
 

@@ -1,5 +1,6 @@
 import { Locator, Page, expect } from "@playwright/test";
 import { CustomerAccountBasePage } from "./CustomerAccountBasePage";
+import { EditCustomerDetails } from "../../../types/types";
 
 // This class represents the Edit Account page in the customer account section of the application. extends the CustomerAccountBasepage class, inheriting common functionality for customer account pages.
 export class EditAccountPage extends CustomerAccountBasePage {
@@ -17,6 +18,31 @@ export class EditAccountPage extends CustomerAccountBasePage {
     this.emailInput = page.getByRole('textbox', { name: /E-Mail/ });
     this.telephoneInput = page.getByRole('textbox', { name: /Telephone/ });
 
+  }
+
+  async getFirstName(): Promise<string> {
+    return await this.firstNameInput.inputValue();
+  }
+
+  async getLastName(): Promise<string> {
+    return await this.lastNameInput.inputValue();
+  }
+
+  async getEmail(): Promise<string> {
+    return await this.emailInput.inputValue();
+  }
+
+  async getTelephone(): Promise<string> {
+    return await this.telephoneInput.inputValue();
+  }
+
+  async getAccountDetails(): Promise<EditCustomerDetails> {
+    return {
+      firstName: await this.getFirstName(),
+      lastName: await this.getLastName(),
+      email: await this.getEmail(),
+      telephone: await this.getTelephone()
+    };
   }
 
   async updateFirstName(firstName: string) {

@@ -9,5 +9,16 @@ export const CategoryNames = {
 
 export const ProductNames = {
   MACBOOK: "MacBook",
-  IPHONE: "iPhone",
+  IPHONE: "iPhone"
+} as const;
+
+export const Cameras = {
+  CANON: "Canon EOS 5D 5G",
+  NIKON: "Nikon D300"
+} as const;
+
+export const Macbooks = {
+  MACBOOK: "MacBook",
+  MACBOOK_AIR: "MacBook Air",
+  MACBOOK_PRO: "MacBook Pro"
 } as const;

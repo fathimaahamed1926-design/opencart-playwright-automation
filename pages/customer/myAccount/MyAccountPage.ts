@@ -74,6 +74,11 @@ export class MyAccountPage extends BasePage {
     // === Newsletter ===
 
     this.subscribeNewsletterLink = page.getByRole('link', { name: 'Subscribe / unsubscribe to newsletter' });
+
+  }
+
+  async openMyAccountPage(): Promise<void> {
+    await this.page.goto("index.php?route=account/account");
   }
 
   async verifyPageLoaded(): Promise<void> {
@@ -137,6 +142,10 @@ export class MyAccountPage extends BasePage {
   async clickContinueButton() {
     await this.accountContinueButton.waitFor({ state: 'visible', timeout: 1000 });
     await this.accountContinueButton.click();
+  }
+
+  async redirectedToLoginPage() {
+    await expect(this.page).toHaveURL(/route=account\/login/);
   }
 
 }

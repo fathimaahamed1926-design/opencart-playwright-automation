@@ -1,4 +1,4 @@
-import { Page, Locator, expect } from "@playwright/test";
+import { Page } from "@playwright/test";
 import { BasePage } from "../../BasePage";
 import { HeaderComponent } from "../../../components/customer/HeaderComponent";
 import { FooterComponent } from "../../../components/customer/FooterComponent";
@@ -25,6 +25,10 @@ export class HomePage extends BasePage {
   async verifyHomePageLoaded(): Promise<void> {
     await this.verifyPageTitle('Your Store');
     await this.verifyURLContains('route=common/home');
+  }
+
+  async openMyAccount(): Promise<void> {
+    await this.footer.navigateToMyAccount();
   }
 
 }

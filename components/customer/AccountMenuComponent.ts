@@ -15,6 +15,7 @@ export class AccountMenuComponent {
     private readonly returnsLink: Locator;
     private readonly transactionsLink: Locator;
     private readonly newsletterLink: Locator;
+    private readonly logoutLink: Locator;
 
     constructor(page: Page) {
 
@@ -45,6 +46,8 @@ export class AccountMenuComponent {
         this.transactionsLink = accountMenu.getByRole('link', { name: 'Transactions' });
 
         this.newsletterLink = accountMenu.getByRole('link', { name: 'Newsletter' });
+
+        this.logoutLink = accountMenu.getByRole('link', { name: 'Logout' });
 
     }
 
@@ -98,6 +101,10 @@ export class AccountMenuComponent {
 
     async openNewsletter(): Promise<void> {
         await this.newsletterLink.click();
+    }
+
+    async openLogout(): Promise<void> {
+        await this.logoutLink.click();
     }
 
 }

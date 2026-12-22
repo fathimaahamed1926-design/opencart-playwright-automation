@@ -1,6 +1,5 @@
 import { FullConfig } from "@playwright/test";
 import axios from "axios";
-import { Env } from "./environment";
 
 async function globalSetup(config: FullConfig) {
    const url = process.env.BASE_URL || 'http://localhost/opencart/upload/'; // Fallback to a default URL if not set in environment variables

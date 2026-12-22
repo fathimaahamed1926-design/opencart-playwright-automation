@@ -9,6 +9,18 @@ export interface CustomerData {
   password: string;
 }
 
+export type RegistrationOverrides = Partial<{
+  firstname: string;
+  lastname: string;
+  email: string;
+  telephone: string;
+  password: string;
+  confirm: string;
+  agree: string;
+  customer_group_id: string;
+  newsletter: string;
+}>;
+
 export class CustomerApiHelper {
   static generateCustomerData(): CustomerData {
     const uniqueId = randomUUID();
@@ -22,10 +34,10 @@ export class CustomerApiHelper {
     }
   }
 
-  static async registerCustomer(request: APIRequestContext, customerData: CustomerData): Promise<APIResponse> {
-    return await request.post("index.php?route=account/register", {
-      multipart: {
-        customer_group_id: "1",
+  static async registerCustomer(request: APIRequestContext, customerData: CustomerData, overrides:RegistrationOverrides = {}): Promise<APIResponse> {
+    
+    const payload = {
+      customer_group_id: "1",
         firstname: customerData.firstName,
         lastname: customerData.lastName,
         email: customerData.email,
@@ -33,10 +45,13 @@ export class CustomerApiHelper {
         password: customerData.password,
         confirm: customerData.password,
         newsletter: "0",
-        agree: "1"
-      }
-    })
+        agree: "1",
+        ...overrides
+    };
 
+    return await request.post("index.php?route=account/register", {
+      multipart: payload
+    });
 
   }
 

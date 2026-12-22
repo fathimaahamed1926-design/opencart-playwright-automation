@@ -12,6 +12,33 @@ interface ProductDetailsRow {
   quantity: number;
   status: number;
 }
+
+interface ProductOptionsRow {
+  productOptionId:number,
+  optionId:number,
+  name:string,
+  type:string,
+  required:number
+}
+
+interface ProductOptionValuesRow {
+  productOptionValueId:number,
+  optionValueId:number,
+  name:string,
+  quantity:number,
+  subtract:number
+}
+
+export interface ProductOption {
+  productOptionId:number,
+  optionId:number,
+  name:string,
+  type:string,
+  required:boolean,
+  values:ProductOptionValuesRow[]
+}
+
+
 export class ProductDatabaseHelper {
   static async getProductId(productName: string): Promise<number> {
     const rows = await DatabaseHelper.query<ProductIdRow>(
@@ -25,6 +52,67 @@ export class ProductDatabaseHelper {
 
     return rows[0].productId;
 
+  }
+
+  static async getProductOptions(productName: string) : Promise<ProductOption[]> {
+
+    const productId = await this.getProductId(productName);
+
+    if(productId === 0){
+      throw new Error(`There is no product with ${productName}`);
+    }
+
+    const options = await DatabaseHelper.query<ProductOptionsRow> (
+      `SELECT 
+        po.product_option_id AS productOptionId,
+        po.option_id AS optionId,
+        od.name,
+        o.type,
+        po.required
+       FROM oc_product_option po
+       INNER JOIN oc_option o
+       ON po.option_id = o.option_id
+       INNER JOIN oc_option_description od
+       ON po.option_id = od.option_id
+       WHERE po.product_id = ?
+       AND od.language_id = 1
+       ORDER By o.sort_order`,
+       [productId]
+    );
+
+    const result: ProductOption[] = [];
+
+    for(const option of options) {
+      const values = await DatabaseHelper.query<ProductOptionValuesRow> (
+        `SELECT 
+          pov.product_option_value_id AS productOptionValueId,
+          pov.option_value_id AS optionValueId,
+          ovd.name,
+          pov.quantity,
+          pov.subtract
+         FROM oc_product_option_value pov
+         INNER JOIN oc_option_value_description ovd
+         ON pov.option_value_id = ovd.option_value_id
+         INNER JOIN oc_option_value ov
+         ON pov.option_value_id = ov.option_value_id
+         WHERE pov.product_id = ?
+         AND pov.product_option_id = ?
+         AND ovd.language_id = 1
+         ORDER BY ov.sort_order`,
+         [productId, option.productOptionId]
+      );
+
+      result.push({
+        productOptionId: option.productOptionId,
+        optionId: option.optionId,
+        name: option.name,
+        type: option.type,
+        required: option.required === 1,
+        values
+      });
+    }
+
+    return result;
   }
 
   static async deleteProduct(productName: string): Promise<void> {

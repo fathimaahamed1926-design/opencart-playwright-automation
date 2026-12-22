@@ -65,10 +65,17 @@ export interface NewCustomerDetails {
   firstName?: string;
   lastName?: string;
   email: string;
-  telephone: number;
+  telephone: string;
   password?: string;
   passwordConfirm?: string;
   addressDetails: BillingInfo;
+}
+
+export interface EditCustomerDetails {
+  firstName?: string;
+  lastName?: string;
+  email: string;
+  telephone: string;
 }
 
 

@@ -1,6 +1,7 @@
 import { test as base } from '@playwright/test';
 import { HomePage } from '../pages/customer/home/HomePage';
 import { LogoutPage } from '../pages/customer/logout/LogoutPage';
+import { LoginPage } from '../pages/customer/login/LoginPage';
 import { ProductPage } from '../pages/customer/product/ProductPage';
 import { ShoppingCartPage } from '../pages/customer/cart/ShoppingCartPage';
 import { CheckoutPage } from '../pages/customer/cart/CheckoutPage';
@@ -13,6 +14,7 @@ import { PurchaseFlow } from '../flows/PurchaseFlow';
 type customerFixtures = {
   homePage: HomePage;
   logoutPage: LogoutPage;
+  loginPage: LoginPage;
   productPage: ProductPage;
   shoppingCartPage: ShoppingCartPage;
   checkoutPage: CheckoutPage;
@@ -27,9 +29,9 @@ export const test = base.extend<customerFixtures>({
   homePage: async ({ page }, use) => {
     await use(new HomePage(page));
   },
-  /*loginPage:async({page},use) => {   //no need to instantiate loginpage as we use storage state authentication 
+  loginPage:async({page},use) => {   //will be used for login specific tests where storage state authentication cannot be used 
     await use(new LoginPage(page));
-  },*/
+  },
   logoutPage: async ({ page }, use) => {
     await use(new LogoutPage(page));
   },

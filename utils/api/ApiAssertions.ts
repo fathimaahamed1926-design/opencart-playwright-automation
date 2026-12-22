@@ -1,6 +1,6 @@
 import { APIResponse, expect } from "@playwright/test";
 
-export class CustomerApiAssertions {
+export class ApiAssertions {
 
   static async responseStatusIs(response:APIResponse, status:number) : Promise<void> {
 

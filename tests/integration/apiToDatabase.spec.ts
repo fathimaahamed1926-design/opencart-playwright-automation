@@ -1,7 +1,7 @@
 import { test, expect } from "../../fixtures/testData/customerApi.fixture";
 import { CustomerRepository } from "../../utils/database/CustomerRepository";
 
-test("Verify registered customer through API in database", async ({ registeredCustomer }) => {
+test("Should verify registered customer through API in database", async ({ registeredCustomer }) => {
 
   //Retrieve customer details registered using API from database
   const customer = await CustomerRepository.getCustomerDataByEmail(registeredCustomer.email);

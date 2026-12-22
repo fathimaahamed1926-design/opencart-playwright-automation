@@ -29,8 +29,8 @@ export class RegisterAccountComponent {
     await this.emailInput.fill(email);
   }
 
-  async setTelephone(telephone: number) {
-    await this.telephoneInput.fill(telephone.toString());
+  async setTelephone(telephone: string) {
+    await this.telephoneInput.fill(telephone);
   }
 
   async setPassword(password?: string) {

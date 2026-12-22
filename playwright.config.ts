@@ -97,6 +97,15 @@ export default defineConfig({
         baseURL: process.env.CUSTOMER_URL,
       },
     },
+    //Integration Testing
+    {
+      name: "integration",
+      testDir: './tests/integration',
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: process.env.CUSTOMER_URL
+      },
+    }
     /*{
       name: 'chromium',
       use: { ...devices['Desktop Chrome'], 
