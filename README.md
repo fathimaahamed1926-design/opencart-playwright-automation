@@ -383,41 +383,56 @@ The scenarios focus on business behaviour rather than isolated UI interactions.
 
 ---
 
-## API Testing – Postman
+## API Testing
 
-### Objective
+API testing is being developed alongside the Playwright UI automation framework. The repository currently contains Postman API assets and Playwright API-to-database tests. Additional API client and Cart API automation work has been completed locally and is pending push to the remote repository.
 
-API testing was performed against the OpenCart application
-using Postman.
+### API Testing with Postman
 
-### Cart API Workflow
+The repository includes a Postman collection and supporting test-case documentation:
 
-POST Add Product
-       ↓
-GET Cart Information
-       ↓
-Extract cartKey
-       ↓
-POST Remove Product
-       ↓
-GET Cart Information
-       ↓
-Verify cart is empty
+- `api-testing/postman/OpenCart-API-Testing.json`
+- `api-testing/postman/test-cases.md`
+- `api-testing/postman/README.md`
 
-### Test Coverage
+The collection covers OpenCart API request workflows and includes a recorded collection-run result of 13/13 tests passed.
 
-| Request | Method | Validation |
-|---|---|---|
-| Add Product | POST | Status, success message, product |
-| Cart Information | GET | Status, product, quantity, cartKey |
-| Remove Product | POST | Status, removal response, zero items |
-| Empty Cart | GET | Status, 0 items, empty message |
+### Playwright API and Database Integration
 
-### Collection Runner Results
+The current remote Playwright API tests include:
 
-![Postman Collection Results](docs/images/postman-cart-run-results.png)
+- Verify a customer registered through the API is persisted in the MySQL database.
+- Retrieve an existing customer by email.
+- Verify that a customer lookup returns no result for a non-existent email.
+- Verify duplicate customer registration is rejected and does not create a duplicate database record.
 
-**Result: 13/13 tests passed**
+The implementation uses reusable customer API helpers, API assertions, test fixtures and the existing database repository layer.
+
+### Cart API Automation — Local Work Pending Push
+
+The following Cart API scenarios have been implemented and confirmed passing in the local development environment. Their test and helper files are not yet present on the remote `main` branch:
+
+- Add a product to the cart.
+- Add a product with a required option, discovering the option and option-value IDs dynamically from the database rather than hardcoding them in the test.
+- Edit a cart item's quantity.
+- Remove a cart item and verify that it is no longer returned by the cart endpoint.
+
+The local implementation uses a dedicated API authentication fixture, reusable Cart API helper methods, typed cart response structures, database-backed product/option discovery, and reusable API response assertions. These files will be reflected in the remote repository after the local changes are pushed.
+
+### API Testing Approach
+
+The API tests use Playwright's `APIRequestContext` to send requests and inspect responses. API operations are verified through response assertions and, where applicable, follow-up API calls and MySQL database checks.
+
+OpenCart API authentication is session-based: the API login response provides an API token, which is supplied to subsequent API requests. Credentials are read from environment configuration and must not be committed to source control.
+
+### Planned API Enhancements
+
+The following topics remain planned and are not represented as completed functionality:
+
+- JSON schema validation for API response structures.
+- API contract testing and backward-compatibility checks.
+- Additional request validation and negative/boundary scenarios.
+- Further API workflows such as order operations, if required by the project scope.
 
 ---
 
