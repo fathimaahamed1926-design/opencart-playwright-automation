@@ -27,6 +27,7 @@ The project demonstrates not only UI automation but also automation framework de
 - Guest checkout automation
 - Product filtering and pagination handling
 - MySQL database integration
+- Playwright API request testing and Postman API collection
 - UI-to-database persistence validation
 - Database-level test-data cleanup
 - Reusable database and authentication utilities
@@ -440,6 +441,10 @@ The following topics remain planned and are not represented as completed functio
 
 ```text
 .
+├── api-testing/
+│   ├── docs/
+│   └── postman/
+│
 ├── components/
 │   ├── admin/
 │   └── customer/
@@ -477,7 +482,7 @@ The following topics remain planned and are not represented as completed functio
 ├── types/
 │
 ├── utils/
-│   ├── authentication/
+│   ├── api/
 │   └── database/
 │
 │
@@ -603,7 +608,8 @@ Planned work includes:
 - Product search and browsing scenarios
 - Additional negative and boundary tests
 - Expanded database validation
-- API testing
+- Expanded API test coverage
+- JSON schema validation and API contract testing
 - Automated execution through GitHub Actions
 - Additional reporting capabilities
 - Cypress automation framework
