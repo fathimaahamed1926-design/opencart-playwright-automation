@@ -386,7 +386,7 @@ The scenarios focus on business behaviour rather than isolated UI interactions.
 
 ## API Testing
 
-API testing is being developed alongside the Playwright UI automation framework. The repository currently contains Postman API assets and Playwright API-to-database tests. Additional API client and Cart API automation work has been completed locally and is pending push to the remote repository.
+API testing is developed alongside the Playwright UI automation framework. The remote repository contains Postman API assets and Playwright API tests for authentication, customer registration and database integration, and Cart API workflows.
 
 ### API Testing with Postman
 
@@ -409,16 +409,26 @@ The current remote Playwright API tests include:
 
 The implementation uses reusable customer API helpers, API assertions, test fixtures and the existing database repository layer.
 
-### Cart API Automation — Local Work Pending Push
+### Cart API Automation
 
-The following Cart API scenarios have been implemented and confirmed passing in the local development environment. Their test and helper files are not yet present on the remote `main` branch:
+The following Cart API scenarios are implemented in the repository:
 
-- Add a product to the cart.
 - Add a product with a required option, discovering the option and option-value IDs dynamically from the database rather than hardcoding them in the test.
 - Edit a cart item's quantity.
 - Remove a cart item and verify that it is no longer returned by the cart endpoint.
 
-The local implementation uses a dedicated API authentication fixture, reusable Cart API helper methods, typed cart response structures, database-backed product/option discovery, and reusable API response assertions. These files will be reflected in the remote repository after the local changes are pushed.
+The implementation uses a dedicated API authentication fixture, reusable Cart API helper methods, typed cart response structures, database-backed product/option discovery, payload-building logic, and reusable API response assertions.
+
+Relevant files include:
+
+- `tests/api/cart/cartAddProductWithOptions.spec.ts`
+- `tests/api/cart/cartEditProduct.spec.ts`
+- `tests/api/cart/cartRemoveProduct.spec.ts`
+- `utils/api/CartApiHelper.ts`
+- `utils/api/CartPayloadBuilder.ts`
+- `utils/api/CartApiAssertions.ts`
+- `fixtures/authenticatedApi.fixture.ts`
+- `utils/authentication/OpenCartApiAuth.ts`
 
 ### API Testing Approach
 
@@ -503,59 +513,54 @@ Customer Registration – Negative Testing
 
 ## Project Structure
 
+The repository is organised by application layer and test area. Key folders include:
+
 ```text
 .
 ├── api-testing/
 │   ├── docs/
 │   └── postman/
-│
 ├── components/
 │   ├── admin/
-│   └── customer/
+│   ├── customer/
 │   └── common/
-│
 ├── constants/
-│
 ├── docs/
-│
 ├── enums/
-│
 ├── fixtures/
+│   ├── testData/
+│   ├── authenticatedApi.fixture.ts
+│   ├── admin.fixture.ts
+│   ├── customer.fixture.ts
+│   └── guest.fixture.ts
 ├── flows/
-│
 ├── pages/
 │   ├── admin/
 │   └── customer/
-│
 ├── scripts/
-│
 ├── testdata/
 │   ├── admin/
 │   └── customer/
-│
 ├── tests/
 │   ├── admin/
-│   │   ├── login/
-│   │   └── products/
+│   ├── api/
+│   │   ├── authentication/
+│   │   ├── cart/
+│   │   └── customer/
 │   ├── customer/
-│   │   └── endToEnd/
 │   ├── guest/
-│   │   └── endToEnd/
 │   └── setup/
-│
 ├── types/
-│
 ├── utils/
 │   ├── api/
+│   ├── authentication/
 │   └── database/
-│
-│
 ├── playwright.config.ts
 ├── package.json
 └── README.md
 ```
----
 
+---
 
 ## Environment Configuration
 
